@@ -1,4 +1,10 @@
 function feols(df::DataFrame, formula::FormulaTerm; vcov = Vcov.simple(), weights = nothing, kwargs...)
+    if weights !== nothing
+        w = df[!, weights]
+        all(wi -> isfinite(wi) && wi >= 0, w) || throw(ArgumentError("weights must be finite and non-negative"))
+        any(>(0), w) || throw(ArgumentError("at least one positive weight is required"))
+        any(iszero, w) && (df = df[w .> 0, :])
+    end
     formula_main, formula_fe = parse_fe(formula)
     fes, feids, fekeys = parse_fixedeffect(df, formula_fe)
 
@@ -18,7 +24,6 @@ function feols(df::DataFrame, formula::FormulaTerm; vcov = Vcov.simple(), weight
     p = size(X, 2)
 
     w_vec = weights === nothing ? ones(n) : Float64.(df[!, weights])
-    all(>=(0), w_vec) || throw(ArgumentError("weights must be non-negative"))
 
     if has_fes
         # Optimized: Direct demeaning + Cholesky solve

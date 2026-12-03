@@ -237,3 +237,13 @@ using LinearAlgebra
 
     include("test_vs_r.jl")
 end
+
+using Panelest, DataFrames, StatsModels, StatsAPI
+@testset "Zero analytic weights" begin
+    df=DataFrame(x=Float64.(1:5),y=[2.,6.,5.,10.,9.],w=ones(5))
+    d=vcat(df,DataFrame(x=ones(100),y=zeros(100),w=zeros(100)))
+    f = feols(df,@formula(y~x);weights=:w)
+    g = feols(d,@formula(y~x);weights=:w)
+    @test StatsAPI.vcov(f) ≈ StatsAPI.vcov(g)
+    @test StatsAPI.coef(f) ≈ StatsAPI.coef(g)
+end
