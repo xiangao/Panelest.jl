@@ -48,7 +48,7 @@ println(gravity_pois)
 
 ### OLS Estimation (Log-Log)
 
-Similarly, we can estimate the same relationship using OLS by taking the logarithm of the dependent variable.
+What if we took logs of the dependent variable first? We could then run the regression by OLS.
 
 ```@example fixest_examples
 df.log_Euros = log.(df.Euros .+ 1)

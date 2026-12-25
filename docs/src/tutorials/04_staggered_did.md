@@ -10,7 +10,7 @@ have effects that vary by cohort and time since treatment.
 
 ## Data Simulation (base_stagg like)
 
-We simulate a panel of 500 individuals over 10 years. Treatment adoption is staggered across different cohorts.
+Say we follow 500 people for 10 years. We’ll generate the data so that some start treatment earlier than others.
 
 ```@example staggered_did
 using DataFrames, Random, Distributions, Panelest, Vcov, StatsModels
@@ -43,7 +43,7 @@ df_stagg.y = df_stagg.true_effect .+ 0.3 .* df_stagg.x1 .+ randn(nrow(df_stagg))
 
 ## Static TWFE Estimation
 
-The most basic approach is a Two-Way Fixed Effects (TWFE) model with a single treatment dummy.
+Let’s start with just one dummy for treatment along with the individual and year fixed effects. This is the usual TWFE regression.
 
 ```@example staggered_did
 est_twfe = feols(df_stagg, @formula(y ~ treated + x1 + fe(id) + fe(year)), vcov = Vcov.cluster(:id))
@@ -52,7 +52,7 @@ println(est_twfe)
 
 ## Event-Study Design
 
-To capture dynamic effects and check for pre-trends, we can use an event-study specification. We create dummies for each relative time period.
+Does the effect change with time since treatment? We add a dummy for each relative date. We can use the coefficients for the earlier dates to check for pre-trends.
 
 ```@example staggered_did
 # Create event study dummies (omitting -1)

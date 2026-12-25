@@ -9,8 +9,8 @@ using DBInterface
 """
     _duck_compress(con, table, formula)
 
-Helper to generate and execute DuckDB SQL for data compression.
-Groups by all RHS variables (including fixed effects).
+If two observations agree on every right hand side variable including the fixed effects, we
+put them in the same group. We generate and run the SQL for this compression in DuckDB.
 """
 function _duck_compress(con, table, formula)
     formula_main, formula_fe = Panelest.parse_fe(formula)

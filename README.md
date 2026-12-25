@@ -97,4 +97,4 @@ fepois(con, "data", @formula(y ~ x + fe(id) + fe(year)))
 
 ## Development note
 
-This package was developed with assistance from Claude Code (Anthropic). All generated code has been reviewed, tested, and is understood by the maintainer.
+I used Claude Code (Anthropic) to help develop this package. As the maintainer I reviewed and tested all the code it generated. I understand what the code does.

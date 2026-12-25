@@ -54,7 +54,7 @@ first(compressed, 5)
 
 ## Complete Example (Simulated Data)
 
-Here is a full example showing the creation of a DuckDB table, a compression query inside DuckDB, and estimation after materializing the processed data back into Julia.
+I’ll make a table in DuckDB, group the observations there to compress the data and bring the result back into Julia to run the regression.
 
 ```@example duckdb_integration
 model
@@ -73,4 +73,6 @@ When you use DuckDB with the current `Panelest.jl` release:
     ```
 3.  **Estimation**: Fetch the prepared table into a `DataFrame`, then call `fepois` or `feols`.
 
-For models with discrete covariates or significant overlap, this can still reduce the data size substantially before estimation. The docs page now reflects the API that actually exists in the repository.
+Suppose we have a million rows but only a few different combinations of the covariates. We
+can save quite a bit this way. This works particularly well with discrete covariates. Here
+we use the interface currently in the package.
